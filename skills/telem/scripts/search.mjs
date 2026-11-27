@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Telem web search from the command line (see ./SKILL.md).
 //
-// Usage: search.mjs "query" ["another query" ...] [--goal "label"] [--topic site]
+// Usage: search.mjs "query" ["another query" ...] [--goal "label"] [--topic site|images]
 //        [--published-after DATE] [--published-before DATE]
 //
 // One invocation = one Telem interaction; multiple queries run concurrently
@@ -61,7 +61,7 @@ async function main() {
     published_before: takeFlag(args, "--published-before"),
   }
   if (!args.length) {
-    console.log('Usage: search.mjs "query" ["another query" ...] [--goal "label"] [--topic site]')
+    console.log('Usage: search.mjs "query" ["another query" ...] [--goal "label"] [--topic site|images]')
     console.log("                 [--published-after DATE] [--published-before DATE]")
     console.log("\nCredentials (environment only):")
     console.log("  TELEM_BASE_URL              Telem deployment (default https://router.telem.ai)")

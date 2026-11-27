@@ -673,10 +673,18 @@ function line(value) {
   return typeof value === "string" ? value.trim().replace(/\s*\n\s*/g, " ") : ""
 }
 
+function imageSize(row) {
+  const whole = (n) => Number.isInteger(n) && n > 0
+  return whole(row?.image_width) && whole(row?.image_height) ? ` (${row.image_width}x${row.image_height})` : ""
+}
+
 function renderRow(provider, row) {
   const lines = [`[${provider}] URL: ${line(row?.url)}`]
   const title = line(row?.title)
   if (title) lines.push(`Title: ${title}`)
+  // WSRB: an image search's row carries the original image and its size.
+  const image = line(row?.image_url)
+  if (image) lines.push(`Image: ${image}${imageSize(row)}`)
   const summary = line(row?.summary)
   if (summary) lines.push(`Summary: ${summary}`)
 
