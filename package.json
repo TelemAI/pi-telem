@@ -1,6 +1,6 @@
 {
   "name": "@telemai/pi-telem",
-  "version": "0.2.12",
+  "version": "0.2.13",
   "description": "Telem web search and web fetch for the pi coding agent (extension + skill)",
   "type": "module",
   "keywords": [
@@ -36,10 +36,11 @@
     "prepack": "npm run build",
     "test": "node scripts/smoke.mjs"
   },
-  "dependencies": {
-    "typebox": "1.3.7"
+  "peerDependencies": {
+    "typebox": "*"
   },
   "devDependencies": {
-    "esbuild": "^0.24.0"
+    "esbuild": "^0.24.0",
+    "typebox": "1.3.7"
   }
 }
